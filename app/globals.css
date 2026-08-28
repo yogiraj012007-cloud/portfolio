@@ -1,26 +1,296 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'PP Mondwest';
+  src: url('/fonts/PPMondwest-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #0A0A0F;
+  --bg-secondary: #0D0D18;
+  --bg-card: #13131F;
+  --bg-navy: #0A0F2E;        /* Dark rich navy blue */
+  --bg-white: #FFFFFF;        /* Clean white */
+  --text-primary: #F0F0FF;
+  --text-secondary: #8888AA;
+  --text-muted: #555577;
+  --accent-blue: #4F8EF7;
+  --accent-cyan: #00D4FF;
+  --accent-purple: #7C3AED;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-visible: rgba(255, 255, 255, 0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Tailwind v4 Theme (Converted to CSS Variables) ─── */
+:root {
+  /* Colors */
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-bg-navy: var(--bg-navy);
+  --color-bg-white: var(--bg-white);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-visible: var(--border-visible);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-purple: var(--accent-purple);
+
+  /* Fonts */
+  --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-mondwest: 'PP Mondwest', serif;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-fade-in: fadeIn 0.6s ease-out forwards;
+  --animate-slide-up: slideUp 0.6s ease-out forwards;
+  --animate-pulse-glow: pulseGlow 3s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Keyframes ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px rgba(79, 142, 247, 0.2); }
+  100% { box-shadow: 0 0 20px rgba(79, 142, 247, 0.4), 0 0 40px rgba(79, 142, 247, 0.1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes typewriter-blink {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: #4F8EF7; }
+}
+
+/* ─── Global Styles ─── */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #1E1E3A #0A0A0F;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0A0A0F;
+  color: #F0F0FF;
+  font-family: 'Times New Roman', Times, serif;
+  overflow-x: hidden;
 }
+
+p, span, a, button, input,
+textarea, label, li, td, th {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+::selection {
+  background-color: rgba(79, 142, 247, 0.3);
+  color: #F0F0FF;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E1E3A;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4F8EF7;
+}
+
+/* ─── Utility Classes ─── */
+.gradient-text {
+  background: linear-gradient(135deg, #4F8EF7 0%, #7C3AED 50%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(90deg, #4F8EF7, #00D4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Frosted glass utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.4),
+    0 4px 16px rgba(0,0,0,0.3),
+    0 9px 32px rgba(0,0,0,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* For white background sections */
+.glass-on-white {
+  background: rgba(10, 15, 46, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(10, 15, 46, 0.08);
+  border-radius: 16px;
+}
+
+.glass-card-on-white {
+  background: rgba(10, 15, 46, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(10, 15, 46, 0.1);
+  border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgba(10,15,46,0.06),
+    0 4px 16px rgba(10,15,46,0.08),
+    0 9px 32px rgba(10,15,46,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+/* Override text colors inside white sections */
+#skills, #education {
+  color: #0A0F2E;
+}
+
+#skills .section-heading,
+#education .section-heading {
+  color: #0A0F2E;
+}
+
+#skills .section-body,
+#education .section-body {
+  color: #3A4060;
+}
+
+#skills .section-muted,
+#education .section-muted {
+  color: #6670A0;
+}
+
+#skills .skill-pill,
+#education .skill-pill {
+  color: #0A0F2E;
+  border-color: rgba(10,15,46,0.15);
+}
+
+#skills .skill-pill:hover,
+#education .skill-pill:hover {
+  background: rgba(79,142,247,0.08);
+  border-color: rgba(79,142,247,0.4);
+  color: #4F8EF7;
+}
+
+/* Fade in up animation — from Viktor Oddy */
+@keyframes fadeInUp {
+  0%   { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.glow-border {
+  box-shadow: 0 0 15px rgba(79, 142, 247, 0.15),
+              0 0 30px rgba(79, 142, 247, 0.05),
+              inset 0 0 15px rgba(79, 142, 247, 0.05);
+  border-color: rgba(79, 142, 247, 0.4);
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #4F8EF7, #7C3AED);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+.section-padding {
+  padding: 6rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 8rem 2rem;
+  }
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid #4F8EF7;
+  outline-offset: 2px;
+}
+
+/* Hero Profile Photo on the right */
+.hero-photo-floating {
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .hero-photo-floating {
+    display: none;
+  }
+}
+
+
